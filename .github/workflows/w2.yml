@@ -1,0 +1,19 @@
+name: Issue Created — Echo Details
+
+on:
+  issues:
+    types: [opened]
+
+jobs:
+  echo-issue-details:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Echo issue event details
+        run: |
+          echo "🆕 New issue created!"
+          echo "Issue title: ${{ github.event.issue.title }}"
+          echo "Issue number: #${{ github.event.issue.number }}"
+          echo "Created by: ${{ github.event.issue.user.login }}"
+          echo "Issue URL: ${{ github.event.issue.html_url }}"
+          echo "Body: ${{ github.event.issue.body }}"
